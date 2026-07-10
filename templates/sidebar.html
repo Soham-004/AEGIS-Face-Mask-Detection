@@ -1,0 +1,149 @@
+<div class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <img
+            src="{{ url_for('static', filename='images/logo.jpeg') }}"
+            alt="AEGIS Logo"
+            class="sidebar-logo"
+        >
+
+        <span class="logo-text">
+
+            AEGIS
+
+        </span>
+
+    </div>
+
+
+
+    <ul>
+
+        <li class="{% if request.endpoint == 'dashboard.dashboard_page' %}active{% endif %}">
+
+            <a href="{{ url_for('dashboard.dashboard_page') }}">
+
+                <i class="fa-solid fa-house"></i>
+
+                <span class="menu-text">
+
+                    Dashboard
+
+                </span>
+
+            </a>
+
+        </li>
+
+
+
+        <li>
+
+            <a href="/image-upload">
+
+                <i class="fa-solid fa-image"></i>
+
+                <span class="menu-text">
+
+                    Image Upload
+
+                </span>
+
+            </a>
+
+        </li>
+
+
+
+        <li>
+
+            <a href="/video-upload">
+
+                <i class="fa-solid fa-video"></i>
+
+                <span class="menu-text">
+
+                    Video Upload
+
+                </span>
+
+            </a>
+
+        </li>
+
+
+
+        <li class="{% if request.endpoint == 'webcam.webcam_page' %}active{% endif %}">
+
+            <a href="{{ url_for('webcam.webcam_page') }}">
+
+                <i class="fa-solid fa-camera"></i>
+
+                <span class="menu-text">
+
+                    Webcam
+
+                </span>
+
+            </a>
+
+        </li>
+
+
+
+        <li class="{% if request.endpoint == 'cctv.cctv_page' %}active{% endif %}">
+
+            <a href="{{ url_for('cctv.cctv_page') }}">
+
+                <i class="fa-solid fa-video"></i>
+
+                <span class="menu-text">
+
+                    CCTV Camera
+
+                </span>
+
+            </a>
+
+        </li>
+
+
+
+        <li class="{% if request.endpoint == 'analytics.analytics_page' %}active{% endif %}">
+
+            <a href="{{ url_for('analytics.analytics_page') }}">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <span class="menu-text">
+
+                    Analytics
+
+                </span>
+
+            </a>
+
+        </li>
+
+
+
+        <li class="{% if request.endpoint == 'reports.reports_page' %}active{% endif %}">
+
+            <a href="{{ url_for('reports.reports_page') }}">
+
+                <i class="fa-solid fa-file-lines"></i>
+
+                <span class="menu-text">
+
+                    Reports
+
+                </span>
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>

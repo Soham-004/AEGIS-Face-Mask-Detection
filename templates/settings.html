@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="settings-page">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                <i class="fa-solid fa-gears"></i>
+
+                Settings
+
+            </h1>
+
+            <p>
+
+                Configure the AEGIS Smart Surveillance System
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="settings-grid">
+
+        <!-- Detection Settings -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+
+                    Detection Settings
+
+                </h2>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Confidence Threshold
+
+                </label>
+
+                <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                >
+
+                <span>50%</span>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Detection Mode
+
+                </label>
+
+                <select>
+
+                    <option>Normal</option>
+
+                    <option>High Accuracy</option>
+
+                    <option>High Speed</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- Camera -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+
+                    Camera Settings
+
+                </h2>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Default Camera
+
+                </label>
+
+                <select>
+
+                    <option>Camera 0</option>
+
+                    <option>Camera 1</option>
+
+                </select>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Resolution
+
+                </label>
+
+                <select>
+
+                    <option>640 × 480</option>
+
+                    <option>1280 × 720</option>
+
+                    <option>1920 × 1080</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- Notifications -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+
+                    Notifications
+
+                </h2>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Email Alerts
+
+                </label>
+
+                <input type="checkbox">
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Sound Alerts
+
+                </label>
+
+                <input type="checkbox">
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Save Snapshots
+
+                </label>
+
+                <input type="checkbox" checked>
+
+            </div>
+
+        </div>
+
+        <!-- System -->
+
+        <div class="panel">
+
+            <div class="panel-header">
+
+                <h2>
+
+                    System
+
+                </h2>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Theme
+
+                </label>
+
+                <select>
+
+                    <option>Light</option>
+
+                    <option>Dark</option>
+
+                </select>
+
+            </div>
+
+            <div class="setting-item">
+
+                <label>
+
+                    Auto Refresh
+
+                </label>
+
+                <input type="checkbox" checked>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="save-section">
+
+        <button class="refresh-btn">
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Settings
+
+        </button>
+
+    </div>
+
+</div>
+
+{% endblock %}

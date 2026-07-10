@@ -1,0 +1,138 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="webcam-page">
+  <div class="page-header">
+    <h1>
+      <i class="fa-solid fa-camera"></i>
+      Live Webcam Detection
+    </h1>
+
+    <p>Real-Time Face Mask Detection using AI</p>
+  </div>
+
+  <!-- Controls -->
+
+  <div class="webcam-controls">
+    <button class="primary-btn" onclick="startCamera()">
+      <i class="fa-solid fa-play"></i>
+
+      Start Webcam
+    </button>
+
+    <button class="danger-btn" onclick="stopCamera()">
+      <i class="fa-solid fa-stop"></i>
+
+      Stop Webcam
+    </button>
+
+    <button class="secondary-btn" onclick="startDetection()">
+      <i class="fa-solid fa-brain"></i>
+
+      Start Detection
+    </button>
+
+    <button class="secondary-btn" onclick="stopDetection()">
+      <i class="fa-solid fa-ban"></i>
+
+      Stop Detection
+    </button>
+
+    <button class="secondary-btn" onclick="captureSnapshot()">
+      <i class="fa-solid fa-camera"></i>
+
+      Capture Snapshot
+    </button>
+  </div>
+
+  <!-- Camera -->
+
+  <div class="camera-panel">
+    <div class="camera-screen" id="camera-screen">
+      <img
+        id="camera-feed"
+        src=""
+        style="display: none; width: 100%; height: 100%"
+      />
+
+      <div id="camera-placeholder">
+        <i class="fa-solid fa-video"></i>
+
+        <h2>No Camera Connected</h2>
+
+        <p>Click Start Webcam</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+
+  <div class="camera-stats">
+    <div class="camera-card">
+      <h3>Camera Status</h3>
+
+      <p id="camera-status">OFFLINE</p>
+    </div>
+
+    <div class="camera-card">
+      <h3>Detection Status</h3>
+
+      <p id="detection-status">Waiting</p>
+    </div>
+
+    <div class="camera-card">
+      <h3>Prediction</h3>
+
+      <p id="prediction">--</p>
+    </div>
+
+    <div class="camera-card">
+      <h3>Confidence</h3>
+
+      <p id="confidence">0%</p>
+    </div>
+
+    <div class="camera-card">
+      <h3>FPS</h3>
+
+      <p id="fps-counter">0</p>
+    </div>
+
+    <div class="camera-card">
+      <h3>Frames Processed</h3>
+
+      <p id="frame-count">0</p>
+    </div>
+  </div>
+
+  <!-- Detection Log -->
+
+  <div class="detection-log">
+    <h2>Recent Detection</h2>
+
+    <div class="log-box">
+      <table class="detection-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+
+            <th>Camera</th>
+
+            <th>Status</th>
+
+            <th>Confidence</th>
+          </tr>
+        </thead>
+
+        <tbody id="detection-table-body">
+          <tr>
+            <td colspan="4">Waiting for camera...</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/webcam.js') }}"></script>
+
+{% endblock %}

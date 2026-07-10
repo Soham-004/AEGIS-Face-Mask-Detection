@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+
+
+<div class="webcam-page">
+
+
+<div class="page-header">
+
+<h1>
+
+<i class="fa-solid fa-video"></i>
+
+Video Upload Detection
+
+</h1>
+
+
+<p>
+
+Upload video and detect masks frame by frame
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="camera-panel">
+
+
+<div class="camera-screen">
+
+
+
+<form
+
+method="POST"
+
+enctype="multipart/form-data"
+
+>
+
+
+<input
+
+type="file"
+
+name="file"
+
+accept="video/*"
+
+required
+
+>
+
+
+
+<br><br>
+
+
+
+<button
+
+class="primary-btn"
+
+type="submit"
+
+>
+
+
+<i class="fa-solid fa-play"></i>
+
+Start Video Detection
+
+
+</button>
+
+
+</form>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+{% if output %}
+
+
+<div class="camera-panel">
+
+
+<h2>
+
+Detection Result
+
+</h2>
+
+
+
+<video
+
+controls
+
+width="100%"
+
+>
+
+
+<source
+
+src="{{ url_for('static', filename='outputs/'+output) }}"
+
+type="video/mp4"
+
+
+>
+
+
+</video>
+
+
+
+</div>
+
+
+{% endif %}
+
+
+
+
+
+</div>
+
+
+{% endblock %}

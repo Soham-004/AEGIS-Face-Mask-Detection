@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="analytics-page">
+
+
+    <div class="page-header">
+
+        <h1>
+            <i class="fa-solid fa-chart-line"></i>
+            Analytics & Visual Analysis
+        </h1>
+
+        <p>
+            Detection statistics and system performance analysis
+        </p>
+
+    </div>
+
+
+
+    <!-- Top Cards -->
+
+    <div class="analytics-cards">
+
+
+        <div class="analytics-card">
+
+            <h3>
+                Compliance
+            </h3>
+
+            <h2 id="compliance">
+                0%
+            </h2>
+
+        </div>
+
+
+
+        <div class="analytics-card">
+
+            <h3>
+                Violations
+            </h3>
+
+            <h2 id="violations">
+                0
+            </h2>
+
+        </div>
+
+
+
+        <div class="analytics-card">
+
+            <h3>
+                FPS
+            </h3>
+
+            <h2 id="fps">
+                0
+            </h2>
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+    <!-- Charts -->
+
+
+    <div class="chart-grid">
+
+
+
+        <div class="chart-box">
+
+            <h2>
+                Daily Detection
+            </h2>
+
+            <canvas id="dailyChart"></canvas>
+
+        </div>
+
+
+
+        <div class="chart-box">
+
+            <h2>
+                Weekly Detection
+            </h2>
+
+            <canvas id="weeklyChart"></canvas>
+
+        </div>
+
+
+
+        <div class="chart-box">
+
+            <h2>
+                Monthly Detection
+            </h2>
+
+            <canvas id="monthlyChart"></canvas>
+
+        </div>
+
+
+
+        <div class="chart-box">
+
+            <h2>
+                Violation Trend
+            </h2>
+
+            <canvas id="violationChart"></canvas>
+
+        </div>
+
+
+    </div>
+
+
+</div>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+APP_NAME = "AEGIS"
+
+MODEL_NAME = "Mask Detection AI"
+
+VERSION = "1.0.0"
+
+STATUS_ONLINE = "ONLINE"
+
+STATUS_OFFLINE = "OFFLINE"
+
+MASK = "Mask"
+
+NO_MASK = "No Mask"
+
+IMPROPER_MASK = "Improper Mask"

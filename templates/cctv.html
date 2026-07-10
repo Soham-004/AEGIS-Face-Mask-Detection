@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="cctv-page">
+
+
+    <div class="page-header">
+
+        <h1>
+            <i class="fa-solid fa-video"></i>
+            CCTV Monitoring
+        </h1>
+
+        <p>
+            Real-Time CCTV Face Mask Detection
+        </p>
+
+    </div>
+
+
+
+    <div class="cctv-card">
+
+
+        <h2>
+            CCTV Camera Connection
+        </h2>
+
+
+
+        <form method="POST">
+
+
+
+            <input 
+            name="camera_name"
+            placeholder="Camera Name"
+            required>
+
+
+
+            <input 
+            name="location"
+            placeholder="Camera Location"
+            required>
+
+
+
+            <input 
+            name="ip"
+            placeholder="IP Address">
+
+
+
+            <input 
+            name="port"
+            placeholder="Port">
+
+
+
+            <input 
+            name="username"
+            placeholder="Username">
+
+
+
+            <input 
+            name="password"
+            placeholder="Password"
+            type="password">
+
+
+
+            <input 
+            name="rtsp"
+            placeholder="RTSP URL"
+            required>
+
+
+
+            <button type="submit">
+
+                <i class="fa-solid fa-plug"></i>
+
+                Connect CCTV
+
+            </button>
+
+
+
+        </form>
+
+
+
+    </div>
+
+
+
+
+
+    {% if connected %}
+
+
+
+    <div class="cctv-card">
+
+
+        <h2>
+            Live CCTV Feed
+        </h2>
+
+
+
+        <div class="cctv-video-box">
+
+
+            <img 
+            src="{{ url_for('cctv.cctv_feed') }}"
+            width="100%">
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+    {% endif %}
+
+
+
+</div>
+
+
+{% endblock %}

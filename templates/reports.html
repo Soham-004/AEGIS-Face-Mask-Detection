@@ -1,0 +1,53 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="reports-page">
+  <div class="page-header">
+    <h1>
+      <i class="fa-solid fa-file-lines"></i>
+
+      Detection Reports
+    </h1>
+
+    <p>View and export AEGIS detection records</p>
+  </div>
+
+  <div class="report-actions">
+    <input type="date" id="report-date" />
+
+    <button onclick="filterReports()" class="secondary-btn">Filter</button>
+
+    <a href="/export-csv" class="primary-btn">
+      <i class="fa-solid fa-file-csv"></i>
+
+      CSV
+    </a>
+
+    <a href="/export-pdf" class="danger-btn">
+      <i class="fa-solid fa-file-pdf"></i>
+
+      PDF
+    </a>
+  </div>
+
+  <div class="panel">
+    <table class="incident-table">
+      <thead>
+        <tr>
+          <th>Time</th>
+
+          <th>Source</th>
+
+          <th>Status</th>
+
+          <th>Confidence</th>
+        </tr>
+      </thead>
+
+      <tbody id="report-table"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+
+{% endblock %}

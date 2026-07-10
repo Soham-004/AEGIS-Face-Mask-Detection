@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="webcam-page">
+
+
+    <!-- Header -->
+
+    <div class="page-header">
+
+        <h1>
+
+            <i class="fa-solid fa-image"></i>
+
+            Image Upload Detection
+
+        </h1>
+
+
+        <p>
+
+            Upload an image and detect face masks using AI
+
+        </p>
+
+    </div>
+
+
+
+
+    <!-- Upload Section -->
+
+    <div class="camera-panel">
+
+
+        <div class="camera-screen">
+
+
+            <form
+
+                method="POST"
+
+                enctype="multipart/form-data"
+
+            >
+
+
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+
+
+                <h2>
+                    Upload Image
+                </h2>
+
+
+                <p>
+                    Select an image for mask detection
+                </p>
+
+
+
+                <input
+
+                    type="file"
+
+                    name="file"
+
+                    accept="image/*"
+
+                    required
+
+                >
+
+
+
+                <br><br>
+
+
+
+                <button
+
+                    type="submit"
+
+                    class="primary-btn"
+
+                >
+
+                    <i class="fa-solid fa-play"></i>
+
+                    Start Detection
+
+                </button>
+
+
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+
+    <!-- Detection Result -->
+
+    {% if output %}
+
+
+    <div class="camera-panel">
+
+
+        <div class="panel-header">
+
+            <h2>
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                Detection Result
+
+            </h2>
+
+
+        </div>
+
+
+
+        <div class="camera-screen">
+
+
+            <img
+
+                src="{{ url_for('static', filename='outputs/' + output) }}"
+
+                style="width:100%; height:auto; border-radius:10px;"
+
+            >
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+    {% endif %}
+
+
+
+
+
+    <!-- Information Cards -->
+
+
+    <div class="camera-stats">
+
+
+        <div class="camera-card">
+
+            <h3>
+                Model
+            </h3>
+
+            <p>
+                YOLO best.pt
+            </p>
+
+        </div>
+
+
+
+
+        <div class="camera-card">
+
+            <h3>
+                Detection Type
+            </h3>
+
+            <p>
+                Face Mask Detection
+            </p>
+
+        </div>
+
+
+
+
+
+        <div class="camera-card">
+
+            <h3>
+                Status
+            </h3>
+
+            <p>
+                Ready
+            </p>
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+</div>
+
+
+{% endblock %}

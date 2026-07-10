@@ -1,0 +1,217 @@
+{% extends "base.html" %} {% block content %}
+
+<div class="dashboard">
+  <!-- Dashboard Header -->
+
+  <div class="dashboard-header">
+    <div>
+      <h1>AEGIS Monitoring Dashboard</h1>
+
+      <p>AI Powered Real-Time Face Mask Detection & Surveillance System</p>
+    </div>
+
+    <div class="header-right">
+      <div class="system-status">
+        <span class="status-dot"></span>
+
+        <span id="system-status-text"> OFFLINE </span>
+      </div>
+
+      <button class="refresh-btn">
+        <i class="fa-solid fa-rotate"></i>
+
+        Refresh
+      </button>
+    </div>
+  </div>
+
+  <!-- Statistics Cards -->
+
+  <div class="stats-grid">
+    <!-- Total Detection -->
+
+    <div class="card">
+      <div class="card-icon blue">
+        <i class="fa-solid fa-user-check"></i>
+      </div>
+
+      <div class="card-content">
+        <h3>Total Detections</h3>
+
+        <h2 id="total-detections">0</h2>
+
+        <span> Live Count </span>
+      </div>
+    </div>
+
+    <!-- Active Cameras -->
+
+    <div class="card">
+      <div class="card-icon green">
+        <i class="fa-solid fa-video"></i>
+      </div>
+
+      <div class="card-content">
+        <h3>Active Cameras</h3>
+
+        <h2 id="active-cameras">0</h2>
+
+        <span> Offline </span>
+      </div>
+    </div>
+
+    <!-- Mask Violations -->
+
+    <div class="card">
+      <div class="card-icon red">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+
+      <div class="card-content">
+        <h3>Mask Violations</h3>
+
+        <h2 id="mask-violations">0</h2>
+
+        <span> Live Count </span>
+      </div>
+    </div>
+
+    <!-- Model Accuracy -->
+
+    <div class="card">
+      <div class="card-icon purple">
+        <i class="fa-solid fa-bullseye"></i>
+      </div>
+
+      <div class="card-content">
+        <h3>Model Accuracy</h3>
+
+        <h2>--</h2>
+
+        <span> Waiting for model </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+
+  <div class="dashboard-grid">
+    <!-- Live Feed -->
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>
+          <i class="fa-solid fa-camera"></i>
+
+          Live Camera Feed
+        </h2>
+      </div>
+
+      <div class="camera-placeholder">
+        <div class="camera-overlay">
+          <div class="camera-top">
+            <span class="live-badge"> ● OFFLINE </span>
+
+            <span> Camera 01 </span>
+          </div>
+
+          <div class="camera-center">
+            <i class="fa-solid fa-video"></i>
+
+            <h3>No Camera Connected</h3>
+
+            <p>Click "Start Webcam" to begin live detection.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Incident Search Table -->
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>
+          <i class="fa-solid fa-list"></i>
+
+          Recent Incidents
+        </h2>
+      </div>
+
+      <div class="table-toolbar">
+        <input type="text" placeholder="Search incidents..." />
+
+        <select id="incident-filter">
+          <option value="all">All</option>
+
+          <option value="mask">Mask</option>
+
+          <option value="no_mask">No Mask</option>
+
+          <option value="improper_mask">Improper Mask</option>
+        </select>
+      </div>
+
+      <table class="incident-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+
+            <th>Camera</th>
+
+            <th>Status</th>
+
+            <th>Confidence</th>
+
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 40px">
+              No incidents detected.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Incident History -->
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>
+          <i class="fa-solid fa-list"></i>
+
+          Incident History
+        </h2>
+      </div>
+
+      <table class="incident-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+
+            <th>Camera</th>
+
+            <th>Status</th>
+
+            <th>Confidence</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="4" style="text-align: center; padding: 40px">
+              No incidents detected.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}
